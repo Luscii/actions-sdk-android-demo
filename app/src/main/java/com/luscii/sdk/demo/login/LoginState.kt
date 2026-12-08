@@ -9,6 +9,7 @@ sealed interface LoginState {
             data object Actions : Destination
             data object Schedule : Destination
             data object SelfCare : Destination
+            data object Results : Destination
             data object CustomActions : Destination
         }
     }

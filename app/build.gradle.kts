@@ -2,7 +2,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.hilt)
@@ -11,7 +10,7 @@ plugins {
 
 android {
     namespace = "com.luscii.sdk.demo"
-    compileSdk = 36
+    compileSdk = 37
 
     //noinspection WrongGradleMethod
     defaultConfig {
