@@ -28,6 +28,7 @@ fun LoginScreen(
     goToActions: () -> Unit,
     goToSchedule: () -> Unit,
     goToSelfCare: () -> Unit,
+    goToResults: () -> Unit,
     goToCustomActions: () -> Unit,
     viewModel: LoginViewModel = hiltViewModel()
 ) {
@@ -41,6 +42,7 @@ fun LoginScreen(
                 is LoginState.LoggedIn.Destination.Schedule -> goToSchedule()
                 is LoginState.LoggedIn.Destination.CustomActions -> goToCustomActions()
                 is LoginState.LoggedIn.Destination.SelfCare -> goToSelfCare()
+                is LoginState.LoggedIn.Destination.Results -> goToResults()
             }
         }
     }
@@ -79,6 +81,7 @@ private fun LoginScreenContent(
                 onConfirm = { login(LoginState.LoggedIn.Destination.Actions) },
                 onScheduleConfirm = { login(LoginState.LoggedIn.Destination.Schedule) },
                 onSelfCareConfirm = { login(LoginState.LoggedIn.Destination.SelfCare) },
+                onResultsConfirm = { login(LoginState.LoggedIn.Destination.Results) },
                 onCustomConfirm = { login(LoginState.LoggedIn.Destination.CustomActions) },
             )
         }
@@ -92,6 +95,7 @@ private fun Form(
     onConfirm: () -> Unit,
     onScheduleConfirm: () -> Unit,
     onSelfCareConfirm: () -> Unit,
+    onResultsConfirm: () -> Unit,
     onCustomConfirm: () -> Unit,
 
 ) {
@@ -131,6 +135,10 @@ private fun Form(
 
             Button(onClick = onSelfCareConfirm) {
                 Text("Confirm & show Self-Care screen")
+            }
+
+            Button(onClick = onResultsConfirm) {
+                Text("Confirm & show Results screen")
             }
 
             Button(onClick = onCustomConfirm) {

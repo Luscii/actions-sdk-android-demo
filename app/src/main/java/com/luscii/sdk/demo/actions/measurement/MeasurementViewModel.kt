@@ -80,7 +80,19 @@ class MeasurementViewModel @Inject constructor(
 
     private fun submit() {
         viewModelScope.launch {
-            luscii.submitMeasurements(measurements.copy(completedAt = ZonedDateTime.now()))
+            // Optionally report which device captured the measurements of each instrument.
+            // At most 64 characters; when omitted or blank, "sdk" is sent as device model.
+            val withDeviceModel = measurements.fold(measurements) { acc, instrumentMeasurements ->
+                acc.updateInstrumentMeasurement(instrumentMeasurements.instrument) {
+                    it?.copy(deviceModel = DEVICE_MODEL)
+                }
+            }
+
+            luscii.submitMeasurements(withDeviceModel.copy(completedAt = ZonedDateTime.now()))
         }
+    }
+
+    private companion object {
+        const val DEVICE_MODEL = "Demo device"
     }
 }

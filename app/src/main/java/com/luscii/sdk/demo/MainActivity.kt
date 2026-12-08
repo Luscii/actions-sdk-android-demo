@@ -47,6 +47,7 @@ class MainActivity : ComponentActivity() {
                             goToActions = { luscii.startActionsActivity(this@MainActivity) },
                             goToSchedule = { luscii.startScheduleActivity(this@MainActivity) },
                             goToSelfCare = { luscii.startSelfCareActivity(this@MainActivity) },
+                            goToResults = { luscii.startResultsActivity(this@MainActivity) },
                             goToCustomActions = { backStack.add(CustomActions()) },
                         )
                     }
