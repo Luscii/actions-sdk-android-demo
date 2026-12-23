@@ -4,8 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.remember
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -27,13 +28,15 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var luscii: Luscii
 
+    private val navigation: NavigationViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
 
         setContent {
-            val backStack = remember { mutableStateListOf<NavKey>(Login) }
+            val backStack = navigation.backStack
 
             NavDisplay(
                 backStack = backStack,
@@ -66,6 +69,17 @@ class MainActivity : ComponentActivity() {
             )
         }
     }
+}
+
+/**
+ * Holds the back stack, so a rotation keeps the open screen. With a plain `remember` a rotation
+ * reset it to Login, and opening the screen again reused the view model it left behind.
+ *
+ * It is not saved, so after process death the demo starts at Login again. The SDK keeps its
+ * login in memory only, so a restored screen could not load anything.
+ */
+class NavigationViewModel : ViewModel() {
+    val backStack = mutableStateListOf<NavKey>(Login)
 }
 
 @Serializable
