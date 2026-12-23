@@ -127,13 +127,16 @@ class MessagesViewModel @Inject constructor(
     }
 
     fun markSelectedAsRead() {
-        val ids = _uiState.value.selectedIds
-        if (ids.isEmpty()) return
+        val state = _uiState.value
+        val history = (state.history as? Loadable.Loaded)?.value ?: return
+        val selected = history.messages.filter { it.id in state.selectedIds }
+        if (selected.isEmpty()) return
 
         _uiState.update { it.copy(markingAsRead = Operation.Running) }
 
         viewModelScope.launch {
-            val marked = attempt { luscii.markMessagesAsRead(ids) }
+            // The SDK leaves out the patient's own messages and the ones that are already read.
+            val marked = attempt { luscii.markMessagesAsRead(selected) }
             _uiState.update { it.copy(markingAsRead = marked.toOperation()) }
             // Reloaded after a failed mark too. It may still have marked the messages, and the
             // reload shows whether it did, so they are not marked again and given a new read time.

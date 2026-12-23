@@ -421,16 +421,17 @@ class MessagesViewModelTest {
 
     @Test
     fun `marking as read marks exactly the selected messages, succeeds and reloads the count and page 1`() = runTest {
-        val marked = mutableListOf<Collection<Message.Id>>()
+        val marked = mutableListOf<Collection<Message>>()
         coEvery { luscii.markMessagesAsRead(capture(marked)) } just Runs
+        val first = message()
+        val second = message()
+        val third = message()
+        coEvery { luscii.getMessages(1, 5) } returns page(first, second, third, hasNextPage = false)
         val viewModel = loadedViewModel()
-        val first = messageId()
-        val second = messageId()
-        val third = messageId()
-        viewModel.toggleSelected(first)
-        viewModel.toggleSelected(second)
-        viewModel.toggleSelected(third)
-        viewModel.toggleSelected(second)
+        viewModel.toggleSelected(first.id)
+        viewModel.toggleSelected(second.id)
+        viewModel.toggleSelected(third.id)
+        viewModel.toggleSelected(second.id)
         coEvery { luscii.getTodayUnreadMessageCount() } returns 1
 
         viewModel.markSelectedAsRead()
@@ -448,7 +449,7 @@ class MessagesViewModelTest {
     fun `a failed mark as read shows the error and loads the count and page 1 again`() = runTest {
         coEvery { luscii.markMessagesAsRead(any()) } throws IOException("offline")
         val viewModel = loadedViewModel()
-        viewModel.toggleSelected(messageId())
+        viewModel.toggleSelected(newest.id)
 
         viewModel.markSelectedAsRead()
         advanceUntilIdle()
