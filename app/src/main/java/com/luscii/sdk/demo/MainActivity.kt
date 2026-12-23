@@ -18,6 +18,7 @@ import com.luscii.sdk.actions.ActionFlowResult
 import com.luscii.sdk.demo.actions.ActionsScreen
 import com.luscii.sdk.demo.actions.measurement.MeasurementScreen
 import com.luscii.sdk.demo.login.LoginScreen
+import com.luscii.sdk.demo.messages.MessagesScreen
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.serialization.Serializable
 import javax.inject.Inject
@@ -52,6 +53,7 @@ class MainActivity : ComponentActivity() {
                             goToSelfCare = { luscii.startSelfCareActivity(this@MainActivity) },
                             goToResults = { luscii.startResultsActivity(this@MainActivity) },
                             goToCustomActions = { backStack.add(CustomActions()) },
+                            goToMessages = { backStack.add(Messages) },
                         )
                     }
 
@@ -64,6 +66,15 @@ class MainActivity : ComponentActivity() {
 
                     entry<CustomActions.Measurement> {
                         MeasurementScreen(it.actionId)
+                    }
+
+                    entry<Messages> {
+                        MessagesScreen(
+                            luscii.createActionFlowActivityResultContract(),
+                            // Removes only this screen. A second logout, or Back during the
+                            // logout, must not remove Login as well.
+                            onLoggedOut = { backStack.remove(Messages) },
+                        )
                     }
                 }
             )
@@ -84,6 +95,9 @@ class NavigationViewModel : ViewModel() {
 
 @Serializable
 data object Login : NavKey
+
+@Serializable
+data object Messages : NavKey
 
 @Serializable
 data class CustomActions(val result: ActionFlowResult? = null) : NavKey {

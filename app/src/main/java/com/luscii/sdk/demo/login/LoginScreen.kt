@@ -30,6 +30,7 @@ fun LoginScreen(
     goToSelfCare: () -> Unit,
     goToResults: () -> Unit,
     goToCustomActions: () -> Unit,
+    goToMessages: () -> Unit,
     viewModel: LoginViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -43,6 +44,7 @@ fun LoginScreen(
                 is LoginState.LoggedIn.Destination.CustomActions -> goToCustomActions()
                 is LoginState.LoggedIn.Destination.SelfCare -> goToSelfCare()
                 is LoginState.LoggedIn.Destination.Results -> goToResults()
+                is LoginState.LoggedIn.Destination.Messages -> goToMessages()
             }
         }
     }
@@ -83,6 +85,7 @@ private fun LoginScreenContent(
                 onSelfCareConfirm = { login(LoginState.LoggedIn.Destination.SelfCare) },
                 onResultsConfirm = { login(LoginState.LoggedIn.Destination.Results) },
                 onCustomConfirm = { login(LoginState.LoggedIn.Destination.CustomActions) },
+                onMessagesConfirm = { login(LoginState.LoggedIn.Destination.Messages) },
             )
         }
     }
@@ -97,7 +100,7 @@ private fun Form(
     onSelfCareConfirm: () -> Unit,
     onResultsConfirm: () -> Unit,
     onCustomConfirm: () -> Unit,
-
+    onMessagesConfirm: () -> Unit,
 ) {
     Box(
         Modifier.padding(24.dp),
@@ -143,6 +146,10 @@ private fun Form(
 
             Button(onClick = onCustomConfirm) {
                 Text("Confirm & show custom Action screen")
+            }
+
+            Button(onClick = onMessagesConfirm) {
+                Text("Confirm & show Messages screen")
             }
         }
     }

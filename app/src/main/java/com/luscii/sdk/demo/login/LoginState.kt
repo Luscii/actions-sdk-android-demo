@@ -11,6 +11,7 @@ sealed interface LoginState {
             data object SelfCare : Destination
             data object Results : Destination
             data object CustomActions : Destination
+            data object Messages : Destination
         }
     }
 }
