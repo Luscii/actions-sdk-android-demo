@@ -76,6 +76,7 @@ private fun LoginScreenContent(
                 patientApiKeyFieldState,
                 error = when (state) {
                     is LoginState.Error -> "Invalid API key"
+                    is LoginState.Failed -> "Could not log in. ${state.reason}"
                     else -> ""
                 },
                 onConfirm = { login(LoginState.LoggedIn.Destination.Actions) },
